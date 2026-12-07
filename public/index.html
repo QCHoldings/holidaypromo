@@ -24,6 +24,15 @@
   </script>
 </head>
 <body class="is-loading">
+  <!-- Shows instantly (HTML + CSS only) while three.js loads and the 3D scene warms up -->
+  <div class="loader" id="loader" role="status" aria-label="Loading your gift">
+    <div class="loader-gift" aria-hidden="true">
+      <span class="loader-bow"></span>
+      <span class="loader-lid"></span>
+      <span class="loader-box"></span>
+    </div>
+    <p class="loader-text">Wrapping your gift<span class="loader-dots"><i>.</i><i>.</i><i>.</i></span></p>
+  </div>
   <canvas id="snow" aria-hidden="true"></canvas>
   <canvas id="gl" aria-hidden="true"></canvas>
   <canvas id="fx" aria-hidden="true"></canvas>

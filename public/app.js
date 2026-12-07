@@ -194,16 +194,30 @@ unwrapBtn.addEventListener("pointermove", (e) => {
 unwrapBtn.addEventListener("pointerleave", () => gift && gift.setHover(false));
 
 // ---- Intro choreography ------------------------------------------------------
-const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]);
-fontsReady.then(() => {
-  requestAnimationFrame(() => {
+// Hold the loader until fonts are in and the 3D scene is warmed up (capped so a
+// slow phone never waits forever), then let the page settle for a couple of frames.
+const timeout = (ms) => new Promise((r) => setTimeout(r, ms));
+const nextFrame = () => Promise.race([new Promise((r) => requestAnimationFrame(() => r())), timeout(120)]);
+const minLoaderTime = timeout(600); // avoids a jarring flash on fast connections
+Promise.all([
+  Promise.race([document.fonts.ready, timeout(2500)]),
+  Promise.race([gift ? gift.warmup() : Promise.resolve(), timeout(5000)]),
+  minLoaderTime,
+])
+  .catch(() => {})
+  .then(nextFrame)
+  .then(nextFrame)
+  .then(() => {
+    body.classList.add("is-loaded"); // loader fades out (.45s)
+    return timeout(reduceMotion ? 0 : 380);
+  })
+  .then(() => {
     body.classList.remove("is-loading");
     body.classList.add("is-ready");
     announce("Happy Holidays from LendNation.");
     // the present wraps itself while the headline builds in
     setTimeout(() => (gift ? gift.reveal() : onLanded()), reduceMotion ? 200 : 350);
   });
-});
 
 // ---- Copy coupon ---------------------------------------------------------------
 const copyBtn = $("copy");

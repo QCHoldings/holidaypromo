@@ -699,7 +699,30 @@ export function createGift(canvas, { reduceMotion = false, onLanded, onOpened } 
   }
   renderer.setAnimationLoop(tick);
 
+  // Compile every shader and upload every texture before the entrance plays, so the
+  // first frames on a phone don't hitch. Runs while the loader covers the screen.
+  async function warmup() {
+    const hidden = [gift, tissue, swirl, flash, shock, sparks].filter((o) => !o.visible);
+    const tissueWas = tissue.visible;
+    gift.visible = true;
+    tissue.visible = true;
+    [swirl, flash, shock, sparks].forEach((o) => { o.visible = true; });
+    // one confetti piece on screen so its material compiles too
+    dummy.position.set(0, 1, 0); dummy.rotation.set(0, 0, 0); dummy.scale.setScalar(1); dummy.updateMatrix();
+    confetti.setMatrixAt(0, dummy.matrix);
+    confetti.instanceMatrix.needsUpdate = true;
+    try {
+      if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
+      else renderer.compile(scene, camera);
+    } catch { /* compile is only an optimisation */ }
+    renderer.render(scene, camera); // shadow-map + texture upload happen on a real render
+    hidden.forEach((o) => { o.visible = false; });
+    tissue.visible = tissueWas;
+    hideAllConfetti();
+    renderer.render(scene, camera);
+  }
+
   // debug only (?debug): freeze the clock at a time into the current animation
   const freezeAt = (sec) => { renderer.setAnimationLoop(null); t0 = clock.elapsedTime - sec; clock.getDelta(); tick(); };
-  return { reveal, replay, open, freezeAt, hitTest, setHover, resize, camera, renderer, get state() { return state; } };
+  return { reveal, replay, open, warmup, freezeAt, hitTest, setHover, resize, camera, renderer, get state() { return state; } };
 }
