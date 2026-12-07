@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Unwrap your gift from LendNation!</title>
+  <meta name="description" content="Happy holidays from LendNation! Unwrap your holiday gift.">
+  <meta name="theme-color" content="#003057">
+  <meta name="robots" content="noindex">
+  <!-- Link preview in text messages -->
+  <meta property="og:title" content="Unwrap your gift from LendNation!">
+  <meta property="og:description" content="Happy holidays! We've got a little something for you.">
+  <meta property="og:type" content="website">
+  <link rel="preload" href="/fonts/Inter-ExtraBold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="modulepreload" href="/vendor/three/three.module.min.js">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/three.module.min.js",
+        "three/addons/": "/vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <nav class="nav" aria-label="LendNation">
+    <a class="nav-link nav-link--apply" href="https://app.lendnation.com">Apply Online</a>
+    <a class="nav-logo" href="https://www.lendnation.com">
+      <img src="/assets/lendnation-logo-white.svg" alt="LendNation home" width="205" height="28">
+    </a>
+    <a class="nav-link" href="https://www.lendnation.com/location/search">Find a Store</a>
+  </nav>
+
+  <main id="app">
+    <!-- Greeting -->
+    <header class="hero" id="hero">
+      <h1 class="headline" aria-label="Happy Holidays from all of us at LendNation">
+        <span class="word" data-split>Happy</span>
+        <span class="word emph" data-split>Holidays</span>
+        <span class="from" aria-hidden="true">From all of us at LendNation</span>
+      </h1>
+    </header>
+
+    <!-- Tap target + hint (the gift itself is drawn in the 3D canvas) -->
+    <button class="unwrap-hit" id="unwrap" type="button" aria-label="Unwrap your gift" disabled></button>
+    <p class="tap-hint" id="tap-hint" aria-hidden="true"><span class="tap-dot"></span>Tap the gift to unwrap</p>
+
+    <!-- Coupon -->
+    <section class="coupon-layer" id="coupon-layer" aria-labelledby="coupon-title" aria-hidden="true">
+      <div class="coupon" id="coupon">
+        <p class="kicker">Your holiday gift</p>
+        <h2 class="coupon-figure" id="coupon-title"><span class="emph">$50</span> off</h2>
+        <p class="coupon-desc">the interest/fee on one loan payment</p>
+
+        <div class="code-box">
+          <span class="code-label">Your coupon code</span>
+          <span class="code" id="code">DEC50FBDM26</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn--primary" type="button" id="copy">
+            <span class="btn-label">Copy coupon</span>
+          </button>
+          <a class="btn btn--secondary" id="apply" href="https://app.lendnation.com/" target="_blank" rel="noopener">Apply now</a>
+        </div>
+
+        <p class="expires" id="expires">Expires 12/31/2026</p>
+        <p class="fine">Valid in AL, ID, KS, LA, MS, MO, NV, OK, TN, TX, UT and WI.</p>
+        <p class="fine fine--notice"><strong>Customer Notice:</strong> There are a wide variety of loan products available in the marketplace, so your choice of lending products should match your financial needs. Small-dollar loans used over a long period of time can be expensive.</p>
+
+        <div class="terms">
+          <div class="terms-picker">
+            <label for="terms-state">Offer terms for</label>
+            <span class="terms-select">
+              <select id="terms-state">
+                <option value="">Select state</option>
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <div class="terms-body" id="terms-body" aria-live="polite"></div>
+        </div>
+      </div>
+      <button class="replay" type="button" id="replay">
+        <span class="replay-lead">That was fun:</span>
+        <span class="replay-action">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Open again
+        </span>
+      </button>
+    </section>
+
+    <p class="sr-only" aria-live="polite" id="live"></p>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

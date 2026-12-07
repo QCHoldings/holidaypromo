@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lendnation-holiday-gift",
+  "compatibility_date": "2025-11-01",
+  // Static-assets-only Worker: serves everything in ./public
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+  // Custom subdomain: add a route once the zone is in Cloudflare, e.g.
+  // "routes": [{ "pattern": "gift.lendnation.com", "custom_domain": true }]
+}
