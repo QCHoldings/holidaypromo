@@ -7,7 +7,7 @@ const root = join(import.meta.dirname, "public");
 const port = Number(process.env.PORT) || 8787;
 const types = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
-  ".svg": "image/svg+xml", ".woff": "font/woff", ".png": "image/png", ".ico": "image/x-icon",
+  ".svg": "image/svg+xml", ".woff": "font/woff", ".png": "image/png", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json",
 };
 
 createServer(async (req, res) => {
