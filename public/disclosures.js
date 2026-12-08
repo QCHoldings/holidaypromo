@@ -49,6 +49,6 @@ export function disclosuresFor(code) {
   const d = BY_STATE[String(code || "").toUpperCase()] || GENERIC;
   const out = [];
   if (d.state) out.push({ label: d.stateLabel, text: d.state });
-  out.push({ label: "Additional Disclosures", text: d.additional });
+  out.push({ label: "*Additional Disclosures", text: d.additional });
   return out;
 }
