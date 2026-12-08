@@ -211,18 +211,24 @@ body.is-revealed .unwrap-hit { display: none; }
   background: rgba(0, 23, 41, .45);
   -webkit-backdrop-filter: blur(8px);
           backdrop-filter: blur(8px);
+  font-family: var(--font);
   font-weight: 800;
   font-size: 13px;
   letter-spacing: .14em;
   text-transform: uppercase;
   white-space: nowrap;
   color: #FFFFFF;
+  cursor: pointer;
   opacity: 0;
   transform: translate(-50%, 16px);
   transition: opacity .6s ease, transform .6s var(--ease-out);
   pointer-events: none;
 }
-.tap-hint.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.tap-hint.is-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.tap-hint:hover { background: rgba(0, 23, 41, .65); border-color: rgba(255, 255, 255, .4); }
+.tap-hint:active { transform: translate(-50%, 0) scale(.97); }
+.tap-hint:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+body.is-opening .tap-hint { pointer-events: none; }
 body.is-opening .tap-hint { opacity: 0; transform: translate(-50%, 16px); }
 .tap-dot {
   width: 8px;

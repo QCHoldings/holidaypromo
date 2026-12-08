@@ -138,6 +138,7 @@ const fx = (() => {
 // ---- 3D gift -------------------------------------------------------------------
 const unwrapBtn = $("unwrap");
 const hint = $("tap-hint");
+hint.addEventListener("click", unwrap); // the pill under the gift opens it too
 let landed = false;
 let opened = false;
 
