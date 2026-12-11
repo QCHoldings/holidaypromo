@@ -6,7 +6,7 @@
 
 Add `?debug` to the URL to expose `window.__gift` (e.g. `__gift.freezeAt(1.6)` freezes the entrance at 1.6 s) for reviewing frames.
 
-- Offer: up to $50 off the interest/fee/finance charge on one loan payment
+- Offer: up to $50 off the finance charge or fee on one loan payment
 - Code: `DEC50FBDM26`, expires 12/31/2026 (after that the page shows the offer as expired)
 - Eligible states (listed in the fine print): AL, ID, KS, LA, MS, MO, NV, OK, TN, TX, UT, WI.
 - Disclosures: the bottom of the coupon shows the Customer Notice (same for every state, in `public/index.html`), then an "Offer terms for [Select state]" picker with that state's disclosures. TX, TN, OK, NV, KS and ID have their own text; every other state, and "Select state", gets the generic text. Edit the wording in `public/disclosures.js`.

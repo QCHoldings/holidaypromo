@@ -152,7 +152,7 @@ function onLanded() {
 function onOpened() {
   body.classList.add("is-revealed");
   $("coupon-layer").setAttribute("aria-hidden", "false");
-  announce("You unwrapped up to $50 off the interest, fee or finance charge on one loan payment. Your coupon code is " + COUPON_CODE.split("").join(" ") + ".");
+  announce("You unwrapped up to $50 off the finance charge or fee on one loan payment. Your coupon code is " + COUPON_CODE.split("").join(" ") + ".");
   setTimeout(() => $("copy").focus({ preventScroll: true }), 800);
 }
 
